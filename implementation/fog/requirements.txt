@@ -1,0 +1,21 @@
+# Clone Detection Service - Dependências Python
+# ===============================================
+
+# MQTT Client
+paho-mqtt>=1.6.1
+
+# MongoDB Driver
+pymongo>=4.5.0
+
+# Geospatial calculations
+geopy>=2.4.0
+
+# Date/time handling (built-in)
+# - datetime
+# - timedelta
+
+# JSON processing (built-in)
+# - json
+
+# Logging (built-in)
+# - logging

@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # Broker MQTT - Eclipse Mosquitto
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: iot-mosquitto
+    ports:
+      - "1883:1883"      # MQTT
+      - "9001:9001"      # WebSocket
+    volumes:
+      - ./fog/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_logs:/mosquitto/log
+    restart: unless-stopped
+    networks:
+      - iot-network
+
+  # Banco de Dados NoSQL - MongoDB
+  mongodb:
+    image: mongo:6.0
+    container_name: iot-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: vehicle_monitoring
+    volumes:
+      - ./cloud/database/mongo_init.js:/docker-entrypoint-initdb.d/mongo_init.js:ro
+      - mongodb_data:/data/db
+    restart: unless-stopped
+    networks:
+      - iot-network
+
+# Volumes para persistência de dados
+volumes:
+  mosquitto_data:
+  mosquitto_logs:
+  mongodb_data:
+
+# Rede para comunicação entre containers
+networks:
+  iot-network:
+    driver: bridge
